@@ -4,3 +4,4 @@ db/*.sqlite
 db/*.sqlite.vor-*
 empfaenger-gepris.txt
 empfaenger-dnvf.txt
+empfaenger-levan.txt

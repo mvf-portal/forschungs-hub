@@ -27,6 +27,7 @@ KONTO = "stegmaier@m-vf.de"
 BRIEFE = {
     "gepris": ("ENTWURF-ANFRAGE-GEPRIS.md", "empfaenger-gepris.txt"),
     "dnvf": ("ENTWURF-ANFRAGE-DNVF.md", "empfaenger-dnvf.txt"),
+    "levan": ("ENTWURF-MAIL-LEVAN.md", "empfaenger-levan.txt"),
 }
 
 
@@ -102,9 +103,29 @@ def bauen() -> tuple[str, str]:
     betreff = " ".join(m.group(1).split())
     roh = roh[m.end():].strip()
 
+    # ⚠ Quelltextbloecke zuerst herausnehmen, sonst zerlegt die
+    # Absatztrennung sie an jeder Leerzeile. Sie kehren am Ende an
+    # ihren Platz zurueck.
+    bloecke: list[str] = []
+
+    def _merken(m: re.Match) -> str:
+        bloecke.append(m.group(1))
+        return f"\n\nBLOCK{len(bloecke) - 1}ENDE\n\n"
+
+    roh = re.sub(r"```[a-z]*\n(.*?)```", _merken, roh, flags=re.S)
+
     absaetze, html = re.split(r"\n\s*\n", roh), []
     grusz = False
     for a in absaetze:
+        mb = re.fullmatch(r"BLOCK(\d+)ENDE", a.strip())
+        if mb:
+            inhalt = (bloecke[int(mb.group(1))]
+                      .replace("&", "&amp;").replace("<", "&lt;")
+                      .replace(">", "&gt;"))
+            html.append('<pre style="font-family:Consolas,monospace;'
+                        'font-size:9pt;background:#f5f5f5;padding:8px;'
+                        'white-space:pre">' + inhalt + "</pre>")
+            continue
         zeilen = [z.strip() for z in a.strip().split("\n")]
         nummern = [z for z in zeilen if re.match(r"^\d+\.\s", z)]
         if nummern:
@@ -125,7 +146,14 @@ def bauen() -> tuple[str, str]:
                     punkte[-1] += " " + z
             html.append("<ul>" + "".join(f"<li>{p}</li>" for p in punkte)
                         + "</ul>")
-        elif grusz or zeilen[:1] == ["Mit freundlichen Grüßen"]:
+        # ⚠ Jedes Gruszwort, nicht nur eines. Der Brief an Levan
+        # endet mit „Danke und Gruß", und ohne diese Liste wurde
+        # daraus eine Zeile mit dem Namen dahinter.
+        elif grusz or (zeilen[:1] and any(
+                zeilen[0].startswith(g) for g in (
+                    "Mit freundlichen Grüßen", "Herzliche Grüße",
+                    "Viele Grüße", "Beste Grüße", "Danke und Gruß",
+                    "Mit besten Grüßen"))):
             # Ab dem Gruszwort bleiben harte Umbrueche erhalten. Name,
             # Funktion und Haus stehen im Markdown als ein Absatz mit
             # Umbruechen, und genau so gehoeren sie in die Mail.
@@ -144,11 +172,16 @@ def bauen() -> tuple[str, str]:
 
     # Hausregel: kein Semikolon, kein Gedankenstrich. Eine HTML-Entitaet
     # wuerde die Probe aushebeln, deshalb stehen Umlaute als Zeichen da.
+    # ⚠ Quelltext ist von der Zeichenregel ausgenommen. Ein PHP-Block
+    # endet auf "];", und dieses Semikolon ist kein Satzzeichen. Geprueft
+    # wird der Text ohne die <pre>-Bloecke, ausserhalb gilt die Regel
+    # unveraendert.
+    prosa = re.sub(r"<pre[^>]*>.*?</pre>", "", text, flags=re.S)
     for zeichen, name in ((";", "Semikolon"), ("—", "Gedankenstrich"),
                           ("–", "Halbgeviertstrich")):
-        if zeichen in text:
+        if zeichen in prosa:
             raise SystemExit(f"ABBRUCH: {name} im Mailtext, "
-                             f"{text.count(zeichen)} mal.")
+                             f"{prosa.count(zeichen)} mal.")
     for pflicht in pflichten:
         if pflicht not in text:
             raise SystemExit(f"ABBRUCH: {pflicht!r} fehlt im Mailtext.")
@@ -166,7 +199,12 @@ def main() -> None:
         print(f"Betreff: {betreff}\n")
         vor = re.sub(r"<br\s*/?>", "\n", text)
         vor = re.sub(r"</li>", "\n", vor)
-        print(re.sub(r"\n{3,}", "\n\n", re.sub(r"<[^>]+>", "", vor)))
+        import html as _html
+        # Entitaeten zuruecknehmen, sonst steht in der Vorschau
+        # "=&gt;" statt "=>" und jemand meldet einen Fehler, der
+        # keiner ist. In der Mail selbst gehoeren sie hinein.
+        vor = _html.unescape(re.sub(r"<[^>]+>", "", vor))
+        print(re.sub(r"\n{3,}", "\n\n", vor))
         return
 
     empfaenger = empfaenger_lesen()
