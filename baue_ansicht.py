@@ -118,6 +118,24 @@ def verweis(ziel: str, beschriftung: str) -> str:
             f'{beschriftung}</a>')
 
 
+def jahrgaenge(c) -> str:
+    """Die Abstractbaende als Text, etwa „2025 und 2026".
+
+    Faellt die Abfrage aus, steht da nichts statt einer falschen Zahl.
+    """
+    try:
+        jahre = sorted({str(r[0])[-4:] for r in
+                        c.execute("select distinct quelle from abstract")
+                        if r[0]})
+    except Exception:
+        return ""
+    if not jahre:
+        return ""
+    if len(jahre) == 1:
+        return jahre[0]
+    return ", ".join(jahre[:-1]) + " und " + jahre[-1]
+
+
 def eine(c, sql: str) -> int:
     r = c.execute(sql).fetchone()
     return r[0] if r and r[0] is not None else 0
@@ -423,6 +441,10 @@ def startseite(c, laufzeilen: str) -> str:
         "personen": eine(c, "select count(*) from person"),
         "standorte": eine(c, "select count(*) from standort"),
         "abstracts": eine(c, "select count(*) from abstract"),
+        # Welche Abstractbaende drinstehen. Die Quelle heisst
+        # dkvf2025, dkvf2026 und so fort, das Jahr steht in den
+        # letzten vier Zeichen. Gerechnet, nicht eingetippt.
+        "dkvf_jahrgaenge": jahrgaenge(c),
         # Alle gerechneten Verbindungen zwischen den Beständen
         "kanten": sum(eine(c, f"select count(*) from {tab}") for tab in (
             "vorhaben_studie", "vorhaben_publikation", "studie_publikation",
@@ -539,10 +561,11 @@ def startseite(c, laufzeilen: str) -> str:
         <td class="z">{d(z['standorte'])}</td>
         <td class="k">Studienlandkarte, jeder mit eigener Profilseite
           und Koordinaten</td></tr>
-    <tr><td>{verweis('https://studien.m-vf.de/', 'Kongressbeiträge')}</td>
+    <tr><td>{verweis('https://studien.m-vf.de/',
+                     'DKVF-Kongressbeiträge')}</td>
         <td class="z">{d(z['abstracts'])}</td>
-        <td class="k">Abstractband des Deutschen Kongresses für
-          Versorgungsforschung</td></tr>
+        <td class="k">Abstractbände des Deutschen Kongresses für
+          Versorgungsforschung, {z['dkvf_jahrgaenge']}</td></tr>
     <tr><td>{verweis('#themenfelder', 'Themenfelder')}</td>
         <td class="z">{verweis('#themenfelder', d(z['hubs']))}</td>
         <td class="k">die Knowledge-Hubs von Monitor

@@ -12,7 +12,7 @@ Empfänger: die im Impressum von GEPRIS genannte Kontaktadresse. Sie steht
 in `empfaenger-gepris.txt` und ist nicht versioniert. Peter sieht sie im
 Entwurfsfenster und kann sie dort ändern.
 
-**Pflicht:** GEPRIS, robots.txt, 22.443, 861, Förderkennzeichen, forschung.m-vf.de
+**Pflicht:** GEPRIS, robots.txt, 22.443, 18.929, Förderkennzeichen, forschung.m-vf.de
 
 ---
 
@@ -30,18 +30,18 @@ die Redaktion von Monitor Versorgungsforschung baut eine Datenbank auf,
 die öffentlich geförderte Vorhaben der Versorgungsforschung mit den
 zugehörigen Studienregistrierungen und Publikationen zusammenführt.
 
-Anlass ist ein Befund, den wir am 21.12.2026 gemessen haben: Keines der
-861 Vorhaben des Innovationsfonds nennt eine Nummer aus dem Deutschen
-Register Klinischer Studien. Umgekehrt nennt keine der 22.443 dort
-registrierten Studien ein Förderkennzeichen. Wer wissen will, was aus einem
-geförderten Vorhaben geworden ist, findet die Verbindung in keiner der
-beiden Datenbanken.
-
-Die Datenbank ist seit dem 21. Dezember 2026 unter forschung.m-vf.de
-öffentlich einsehbar. Sie umfasst derzeit 861 Vorhaben, 22.443 Studien,
-18.079 Publikationen und 20.611 Einrichtungen. Die Förderangaben
+Sie ist seit dem 21. Dezember 2026 unter forschung.m-vf.de öffentlich
+einsehbar und umfasst derzeit 22.443 registrierte Studien, 18.929
+veröffentlichte Arbeiten und 20.611 Einrichtungen. Die Förderangaben
 beziehen wir aus OpenAlex, das die Kataloge mehrerer Förderer
 eingespielt hat.
+
+Der Anlass ist ein Befund, den wir am 21.12.2026 gemessen haben: Keine
+der 22.443 registrierten Studien nennt ein Förderkennzeichen, und
+umgekehrt nennt keines der geförderten Vorhaben, die wir kennen, eine
+Nummer aus dem Deutschen Register Klinischer Studien. Wer wissen will,
+was aus einem geförderten Vorhaben geworden ist, findet die Verbindung
+in keiner der beiden Datenbanken.
 
 Für die Vorhaben der Deutschen Forschungsgemeinschaft fehlt uns diese
 Grundlage. GEPRIS führt sie, der maschinelle Abruf ist laut `robots.txt`

@@ -20,9 +20,33 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 HIER = Path(__file__).resolve().parent
-BRIEF = HIER / "ENTWURF-ANFRAGE-GEPRIS.md"
-ADRESSDATEI = HIER / "empfaenger-gepris.txt"
 KONTO = "stegmaier@m-vf.de"
+
+# Welche Briefe das Skript kennt. Ein Name, der hier fehlt, wird
+# abgewiesen, statt eine Datei zu suchen, die es nicht gibt.
+BRIEFE = {
+    "gepris": ("ENTWURF-ANFRAGE-GEPRIS.md", "empfaenger-gepris.txt"),
+    "dnvf": ("ENTWURF-ANFRAGE-DNVF.md", "empfaenger-dnvf.txt"),
+}
+
+
+def brief_waehlen() -> tuple[Path, Path]:
+    """Liest --brief <name> aus der Befehlszeile. Ohne Angabe: gepris."""
+    name = "gepris"
+    if "--brief" in sys.argv:
+        i = sys.argv.index("--brief")
+        if i + 1 >= len(sys.argv):
+            raise SystemExit("ABBRUCH: --brief ohne Namen. Moeglich: "
+                             + ", ".join(sorted(BRIEFE)))
+        name = sys.argv[i + 1].lower()
+    if name not in BRIEFE:
+        raise SystemExit(f"ABBRUCH: Brief '{name}' unbekannt. Moeglich: "
+                         + ", ".join(sorted(BRIEFE)))
+    b, a = BRIEFE[name]
+    return HIER / b, HIER / a
+
+
+BRIEF, ADRESSDATEI = brief_waehlen()
 
 PFLICHT_ZEILE = re.compile(r"^\*\*Pflicht:\*\*\s*(.+)$", re.M)
 
@@ -34,7 +58,7 @@ def empfaenger_lesen() -> str:
             f"Empfaengeradresse hineinschreiben.")
     wert = ADRESSDATEI.read_text(encoding="utf-8").strip()
     if "@" not in wert:
-        raise SystemExit("empfaenger-gepris.txt enthaelt keine Adresse.")
+        raise SystemExit(f"{ADRESSDATEI.name} enthaelt keine Adresse.")
     return wert
 
 

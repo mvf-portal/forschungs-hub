@@ -3,3 +3,4 @@ __pycache__/
 db/*.sqlite
 db/*.sqlite.vor-*
 empfaenger-gepris.txt
+empfaenger-dnvf.txt
