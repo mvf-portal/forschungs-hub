@@ -19,6 +19,12 @@
   nav a { color: #fff; text-decoration: none; font-weight: 700;
            font-size: .9rem; margin-right: 1.6rem; }
   nav a:hover { text-decoration: underline; }
+  /* ⚠ Ohne eigene Regel nimmt der Browser seine Standardfarben, und
+     ein besuchter Link wird violett. Dieselbe Tabelle stand dann in
+     zwei Farben da, je nachdem, was der Leser schon angeklickt
+     hatte. Besucht und unbesucht tragen hier dieselbe Hausfarbe. */
+  main a, main a:visited { color: var(--blau); }
+  main a:hover, main a:focus { color: var(--gold); }
   nav a.hier { color: var(--gold); }
   main { padding: 2rem 1.5rem 4rem; }
   section { margin-bottom: 3rem; }
@@ -122,7 +128,7 @@
     muss vier Stellen abfragen und die Ergebnisse von Hand
     zusammenlegen.</p>
   <p>Hier liegen diese Bestände zusammen, und zwischen ihnen sind
-    <strong>28.307 Verbindungen</strong> gerechnet. Zu jeder
+    <strong>28.384 Verbindungen</strong> gerechnet. Zu jeder
     steht, woher sie kommt und wie sicher sie ist. Damit lässt sich eine
     Frage stellen, die vorher an keiner einzelnen Stelle zu beantworten
     war: Welche geförderte Forschung ist registriert, welche davon
@@ -134,7 +140,7 @@
         <td class="z">22.443</td>
         <td class="k">BfArM, Deutsches Register Klinischer Studien</td></tr>
     <tr><td><a href="publikationen.html" target="_blank" rel="noopener">veröffentlichte Arbeiten</a></td>
-        <td class="z">18.079</td>
+        <td class="z">18.929</td>
         <td class="k">Register, PubMed, Europe PMC, Crossref,
           OpenAlex</td></tr>
     <tr><td><a href="einrichtungen.html" target="_blank" rel="noopener">Einrichtungen</a></td>
@@ -160,21 +166,21 @@
         <td class="k">die Knowledge-Hubs von Monitor
           Versorgungsforschung, jedes Feld mit eigenem Portal</td></tr>
     <tr><td><a href="publikationen.html?q=Monitor+Versorgungsforschung" target="_blank" rel="noopener">Beiträge aus Monitor Versorgungsforschung</a></td>
-        <td class="z"><a href="publikationen.html?q=Monitor+Versorgungsforschung" target="_blank" rel="noopener">2</a></td>
+        <td class="z"><a href="publikationen.html?q=Monitor+Versorgungsforschung" target="_blank" rel="noopener">853</a></td>
         <td class="k">das Fachblatt selbst, mit allen Beiträgen, die
           eine DOI tragen</td></tr>
   </table>
   <p style="margin-top:1.3rem">Von den 22.443 registrierten
-    Studien haben <strong>10.559</strong> mindestens eine
+    Studien haben <strong>10.576</strong> mindestens eine
     nachweisbare Veröffentlichung, das sind 47 Prozent.
-    11.884 Studien haben keine.</p>
+    11.867 Studien haben keine.</p>
 </section>
 
 <section>
-  <h2>Von der Förderung sehen wir nur einen Teil</h2>
+  <h2>Von der Förderung sehen wir nur einen Teil, aber wir arbeiten daran</h2>
   <div class="merk">
-    Von <strong>18.079</strong> Publikationen im Bestand tragen
-    <strong>1.055</strong> eine Förderangabe in ihren
+    Von <strong>18.929</strong> Publikationen im Bestand tragen
+    <strong>1.072</strong> eine Förderangabe in ihren
     Begleitdaten. Alle übrigen können gefördert sein, ohne dass wir es
     sehen. Denn die Förderangabe steht nur dann in den Daten einer
     Arbeit, wenn der Verlag sie bei der Anmeldung der DOI mitliefert.
@@ -189,7 +195,7 @@
     <tr><th>Geldgeber</th><th class="z">Arbeiten, die ihn nennen</th>
         <th class="z">davon mit Förderkennzeichen</th>
         <th>Vorhaben bekannt</th></tr>
-    <tr><td>Bundesministerium für Gesundheit</td><td class='z'>7.553</td><td class='z'>3.575</td><td class='k'>nein<br><span style='font-size:.92em'>keinem Vorhaben zuzuordnen, die Vorhaben fehlen uns</span></td></tr><tr><td>Gemeinsamer Bundesausschuss</td><td class='z'>2.683</td><td class='z'>1.365</td><td class='k'><strong>ja, alle 861 des Fonds</strong><br><span style='font-size:.92em'>darunter die 1.055 Arbeiten des Innovationsfonds, der eine seiner Förderlinien ist</span></td></tr><tr><td>Deutsche Rentenversicherung</td><td class='z'>558</td><td class='z'>150</td><td class='k'>nein<br><span style='font-size:.92em'>keinem Vorhaben zuzuordnen, die Vorhaben fehlen uns</span></td></tr><tr><td>Deutsche Forschungsgemeinschaft</td><td class='z'>nicht geholt</td><td class='z'>offen</td><td class='k'>nein<br><span style='font-size:.92em'>1,3 Millionen Arbeiten, mehr als wir an einem Tag abrufen dürfen</span></td></tr><tr><td>Bundesministerium für Forschung und Technologie</td><td class='z'>nicht geholt</td><td class='z'>offen</td><td class='k'>nein<br><span style='font-size:.92em'>261.328 Arbeiten, noch nicht geholt</span></td></tr><tr><td>Krebshilfe, Stiftungen, EU, Industrie und weitere</td><td class='z'>nicht geholt</td><td class='z'>offen</td><td class='k'>nein<br><span style='font-size:.92em'>noch nicht gemessen</span></td></tr>
+    <tr><td>Bundesministerium für Gesundheit</td><td class='z'>7.553</td><td class='z'>3.575</td><td class='k'>nein<br><span style='font-size:.92em'>keinem Vorhaben zuzuordnen, die Vorhaben fehlen uns</span></td></tr><tr><td>Gemeinsamer Bundesausschuss</td><td class='z'>2.683</td><td class='z'>1.365</td><td class='k'><strong>ja, alle 861 des Fonds</strong><br><span style='font-size:.92em'>darunter die 1.072 Arbeiten des Innovationsfonds, der eine seiner Förderlinien ist</span></td></tr><tr><td>Deutsche Rentenversicherung</td><td class='z'>558</td><td class='z'>150</td><td class='k'>nein<br><span style='font-size:.92em'>keinem Vorhaben zuzuordnen, die Vorhaben fehlen uns</span></td></tr><tr><td>Deutsche Forschungsgemeinschaft</td><td class='z'>nicht geholt</td><td class='z'>offen</td><td class='k'>nein<br><span style='font-size:.92em'>1,3 Millionen Arbeiten, mehr als wir an einem Tag abrufen dürfen</span></td></tr><tr><td>Bundesministerium für Forschung und Technologie</td><td class='z'>nicht geholt</td><td class='z'>offen</td><td class='k'>nein<br><span style='font-size:.92em'>261.328 Arbeiten, noch nicht geholt</span></td></tr><tr><td>Krebshilfe, Stiftungen, EU, Industrie und weitere</td><td class='z'>nicht geholt</td><td class='z'>offen</td><td class='k'>nein<br><span style='font-size:.92em'>noch nicht gemessen</span></td></tr>
   </table>
   <p style="font-size:.9rem;color:#4a5560">Die zweite Spalte zählt alle
     Arbeiten, in deren Anmeldedaten dieser Geldgeber steht. Die dritte
@@ -232,7 +238,7 @@
     <h2>Wo die Arbeiten erscheinen</h2>
     <table>
       <tr><th>Zeitschrift</th><th class="z">Arbeiten</th></tr>
-      <tr><td>BMJ Open</td><td class='z'>310</td></tr><tr><td>Trials</td><td class='z'>207</td></tr><tr><td>Sci Rep</td><td class='z'>198</td></tr><tr><td>J Clin Med</td><td class='z'>163</td></tr><tr><td>PLoS One</td><td class='z'>157</td></tr><tr><td>Cochrane Database Syst Rev</td><td class='z'>125</td></tr><tr><td>Das Gesundheitswesen</td><td class='z'>90</td></tr><tr><td>BMC Psychiatry</td><td class='z'>86</td></tr><tr><td>Nutrients</td><td class='z'>66</td></tr><tr><td>JMIR Res Protoc</td><td class='z'>66</td></tr><tr><td>J Med Internet Res</td><td class='z'>66</td></tr><tr><td>Int J Environ Res Public Health</td><td class='z'>63</td></tr>
+      <tr><td>Monitor Versorgungsforschung</td><td class='z'>853</td></tr><tr><td>BMJ Open</td><td class='z'>310</td></tr><tr><td>Trials</td><td class='z'>207</td></tr><tr><td>Sci Rep</td><td class='z'>198</td></tr><tr><td>J Clin Med</td><td class='z'>163</td></tr><tr><td>PLoS One</td><td class='z'>157</td></tr><tr><td>Cochrane Database Syst Rev</td><td class='z'>125</td></tr><tr><td>Das Gesundheitswesen</td><td class='z'>90</td></tr><tr><td>BMC Psychiatry</td><td class='z'>86</td></tr><tr><td>Nutrients</td><td class='z'>66</td></tr><tr><td>JMIR Res Protoc</td><td class='z'>66</td></tr><tr><td>J Med Internet Res</td><td class='z'>66</td></tr>
     </table>
   </div>
 </section>
@@ -278,7 +284,7 @@
           class="k">forschung.m-vf.de, diese Seite</span></td>
         <td class="k">der Gesamtbestand und die Verbindungen zwischen
           den Quellen. Was aus einer Förderung geworden ist</td>
-        <td class="z">28.307 Verbindungen</td></tr>
+        <td class="z">28.384 Verbindungen</td></tr>
   </table>
   <p><strong>Hier liegt alles zusammen, und die Angebote bestehen
     einzeln weiter.</strong> Der Hub führt zusammen, die Landkarte

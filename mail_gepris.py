@@ -1,0 +1,173 @@
+"""Legt die Anfrage an die DFG wegen GEPRIS als Outlook-Entwurf ab.
+
+    py -X utf8 mail_gepris.py --nur-text
+    py -X utf8 mail_gepris.py
+
+Nichts wird gesendet. Das Skript legt den Entwurf ab und zeigt ihn an.
+
+Der Text steht in ENTWURF-ANFRAGE-GEPRIS.md zwischen der ersten und der
+zweiten Trennlinie, nicht hier. Wer den Brief aendert, aendert die
+Markdown-Datei.
+
+Die Empfaengeradresse steht in empfaenger-gepris.txt und ist nicht
+versioniert. Fehlt die Datei, bricht das Skript ab, statt an eine
+geratene Adresse zu schreiben.
+"""
+import re
+import sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+HIER = Path(__file__).resolve().parent
+BRIEF = HIER / "ENTWURF-ANFRAGE-GEPRIS.md"
+ADRESSDATEI = HIER / "empfaenger-gepris.txt"
+KONTO = "stegmaier@m-vf.de"
+
+PFLICHT_ZEILE = re.compile(r"^\*\*Pflicht:\*\*\s*(.+)$", re.M)
+
+
+def empfaenger_lesen() -> str:
+    if not ADRESSDATEI.is_file():
+        raise SystemExit(
+            f"ABBRUCH: {ADRESSDATEI.name} fehlt. Eine Zeile mit der "
+            f"Empfaengeradresse hineinschreiben.")
+    wert = ADRESSDATEI.read_text(encoding="utf-8").strip()
+    if "@" not in wert:
+        raise SystemExit("empfaenger-gepris.txt enthaelt keine Adresse.")
+    return wert
+
+
+def bauen() -> tuple[str, str]:
+    if not BRIEF.is_file():
+        raise SystemExit(f"ABBRUCH: {BRIEF.name} fehlt.")
+    md = BRIEF.read_text(encoding="utf-8")
+    m = PFLICHT_ZEILE.search(md)
+    pflichten = ([x.strip() for x in m.group(1).split(",") if x.strip()]
+                 if m else [])
+    if not pflichten:
+        raise SystemExit(f"ABBRUCH: keine Zeile **Pflicht:** in "
+                         f"{BRIEF.name}. Ohne sie geht nichts hinaus.")
+    teile = md.split("\n---\n")
+    if len(teile) < 3:
+        raise SystemExit("ABBRUCH: der Brief hat nicht genau zwei "
+                         "Trennlinien. Erst nachsehen, dann weiter.")
+    roh = teile[1].strip()
+    # Der Redaktionsapparat steht als HTML-Kommentar im Briefteil und
+    # geht nicht hinaus.
+    roh = re.sub(r"<!--.*?-->", "", roh, flags=re.S).strip()
+
+    # Der Betreff darf in der Markdown-Datei umbrechen. Er reicht
+    # bis zur naechsten Leerzeile, sonst landet seine zweite Zeile
+    # im Brieftext.
+    m = re.search(r"^\*\*Betreff:\*\*\s*(.+?)(?=\n\s*\n)",
+                  roh, re.M | re.S)
+    if not m:
+        raise SystemExit("ABBRUCH: keine Betreffzeile im Brief.")
+    betreff = " ".join(m.group(1).split())
+    roh = roh[m.end():].strip()
+
+    absaetze, html = re.split(r"\n\s*\n", roh), []
+    grusz = False
+    for a in absaetze:
+        zeilen = [z.strip() for z in a.strip().split("\n")]
+        nummern = [z for z in zeilen if re.match(r"^\d+\.\s", z)]
+        if nummern:
+            punkte = []
+            for z in zeilen:
+                if re.match(r"^\d+\.\s", z):
+                    punkte.append(re.sub(r"^\d+\.\s*", "", z))
+                elif punkte:
+                    punkte[-1] += " " + z
+            html.append("<ol>" + "".join(f"<li>{p}</li>" for p in punkte)
+                        + "</ol>")
+        elif zeilen and zeilen[0].startswith("- "):
+            punkte = []
+            for z in zeilen:
+                if z.startswith("- "):
+                    punkte.append(z[2:])
+                elif punkte:
+                    punkte[-1] += " " + z
+            html.append("<ul>" + "".join(f"<li>{p}</li>" for p in punkte)
+                        + "</ul>")
+        elif grusz or zeilen[:1] == ["Mit freundlichen Grüßen"]:
+            # Ab dem Gruszwort bleiben harte Umbrueche erhalten. Name,
+            # Funktion und Haus stehen im Markdown als ein Absatz mit
+            # Umbruechen, und genau so gehoeren sie in die Mail.
+            grusz = True
+            html.append("<p>" + "<br>".join(zeilen) + "</p>")
+        else:
+            html.append("<p>" + " ".join(zeilen) + "</p>")
+    text = "\n\n".join(html)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
+    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+    # Der Gruszblock ist im Markdown in mehrere Absaetze geteilt.
+    # Er gehoert in einen Absatz mit harten Umbruechen, sonst steht
+    # in der Mail zwischen jeder Zeile ein Absatzabstand oder alles
+    # in einer Zeile. Einzelne Ersetzungen taugen dafuer nicht, weil
+    # jede die Zeichenkette aendert, auf die die naechste zielt.
+
+    # Hausregel: kein Semikolon, kein Gedankenstrich. Eine HTML-Entitaet
+    # wuerde die Probe aushebeln, deshalb stehen Umlaute als Zeichen da.
+    for zeichen, name in ((";", "Semikolon"), ("—", "Gedankenstrich"),
+                          ("–", "Halbgeviertstrich")):
+        if zeichen in text:
+            raise SystemExit(f"ABBRUCH: {name} im Mailtext, "
+                             f"{text.count(zeichen)} mal.")
+    for pflicht in pflichten:
+        if pflicht not in text:
+            raise SystemExit(f"ABBRUCH: {pflicht!r} fehlt im Mailtext.")
+    for verboten in ("Vor dem Versand zu klären", "Nicht versendet",
+                     "Empfänger zu klären"):
+        if verboten in text:
+            raise SystemExit(f"ABBRUCH: {verboten!r} steht im Mailtext. "
+                             f"Der Redaktionsapparat geht nicht hinaus.")
+    return betreff, text
+
+
+def main() -> None:
+    betreff, text = bauen()
+    if "--nur-text" in sys.argv:
+        print(f"Betreff: {betreff}\n")
+        vor = re.sub(r"<br\s*/?>", "\n", text)
+        vor = re.sub(r"</li>", "\n", vor)
+        print(re.sub(r"\n{3,}", "\n\n", re.sub(r"<[^>]+>", "", vor)))
+        return
+
+    empfaenger = empfaenger_lesen()
+    import win32com.client as win32
+    o = win32.Dispatch("Outlook.Application")
+
+    # ⚠ Erst nachsehen, ob der Entwurf schon dasteht. Zwei Entwuerfe mit
+    # demselben Betreff sind eine Falle: Wer den aelteren erwischt,
+    # sendet eine ueberholte Fassung hinaus. Geloescht wird nichts, der
+    # vorhandene wird neu geschrieben.
+    entwuerfe = o.Session.GetDefaultFolder(16)
+    m = None
+    for x in entwuerfe.Items:
+        try:
+            if str(x.Subject).strip() == betreff:
+                m = x
+                print("Vorhandener Entwurf gefunden, wird neu geschrieben.")
+                break
+        except Exception:
+            continue
+    if m is None:
+        m = o.CreateItem(0)
+
+    for konto in o.Session.Accounts:
+        if str(konto.SmtpAddress).lower() == KONTO:
+            m.SendUsingAccount = konto
+            break
+    m.To = empfaenger
+    m.Subject = betreff
+    m.HTMLBody = text
+    m.Save()
+    m.Display()
+    print("Entwurf abgelegt, nicht gesendet.")
+    print(f"An: {empfaenger}")
+    print(f"Betreff: {betreff}")
+
+
+if __name__ == "__main__":
+    main()

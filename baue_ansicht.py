@@ -144,6 +144,12 @@ KOPF = """<!DOCTYPE html>
   nav a {{ color: #fff; text-decoration: none; font-weight: 700;
            font-size: .9rem; margin-right: 1.6rem; }}
   nav a:hover {{ text-decoration: underline; }}
+  /* ⚠ Ohne eigene Regel nimmt der Browser seine Standardfarben, und
+     ein besuchter Link wird violett. Dieselbe Tabelle stand dann in
+     zwei Farben da, je nachdem, was der Leser schon angeklickt
+     hatte. Besucht und unbesucht tragen hier dieselbe Hausfarbe. */
+  main a, main a:visited {{ color: var(--blau); }}
+  main a:hover, main a:focus {{ color: var(--gold); }}
   nav a.hier {{ color: var(--gold); }}
   main {{ padding: 2rem 1.5rem 4rem; }}
   section {{ margin-bottom: 3rem; }}
@@ -556,7 +562,7 @@ def startseite(c, laufzeilen: str) -> str:
 </section>
 
 <section>
-  <h2>Von der Förderung sehen wir nur einen Teil</h2>
+  <h2>Von der Förderung sehen wir nur einen Teil, aber wir arbeiten daran</h2>
   <div class="merk">
     Von <strong>{d(z['pub'])}</strong> Publikationen im Bestand tragen
     <strong>{d(z['mit_foerder'])}</strong> eine Förderangabe in ihren

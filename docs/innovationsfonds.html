@@ -19,6 +19,12 @@
   nav a { color: #fff; text-decoration: none; font-weight: 700;
            font-size: .9rem; margin-right: 1.6rem; }
   nav a:hover { text-decoration: underline; }
+  /* ⚠ Ohne eigene Regel nimmt der Browser seine Standardfarben, und
+     ein besuchter Link wird violett. Dieselbe Tabelle stand dann in
+     zwei Farben da, je nachdem, was der Leser schon angeklickt
+     hatte. Besucht und unbesucht tragen hier dieselbe Hausfarbe. */
+  main a, main a:visited { color: var(--blau); }
+  main a:hover, main a:focus { color: var(--gold); }
   nav a.hier { color: var(--gold); }
   main { padding: 2rem 1.5rem 4rem; }
   section { margin-bottom: 3rem; }
@@ -118,9 +124,9 @@
       <span class="b"><a href="vorhaben.html" target="_blank" rel="noopener">geförderte Vorhaben</a></span></div>
     <div class="kachel gold"><span class="n">2,06 Mrd</span>
       <span class="b">Euro Fördervolumen</span></div>
-    <div class="kachel"><span class="n">249</span>
+    <div class="kachel"><span class="n">255</span>
       <span class="b">Vorhaben mit Publikation</span></div>
-    <div class="kachel"><span class="n">1.055</span>
+    <div class="kachel"><span class="n">1.072</span>
       <span class="b">Publikationen</span></div>
   </div>
   <p style="margin-top:1.3rem">Vom Innovationsfonds kennen wir jedes
@@ -187,19 +193,19 @@
        Register steht weder ein Ergebnis noch ein Studienprotokoll. Das
        kann daran liegen, dass noch keines vorliegt, oder daran, dass es
        nicht nachgetragen wurde.</p></div></div>
-  <div class="frage"><span class="k">874</span><div>
+  <div class="frage"><span class="k">884</span><div>
     <h4>Veröffentlichte Arbeiten, von denen das Register nichts weiß</h4>
     <p>Diese Arbeiten nennen ein Förderkennzeichen. Im Studienregister
        taucht keine von ihnen auf, weder als Ergebnis noch als
        Protokoll.</p></div></div>
-  <div class="frage"><span class="k">612</span><div>
+  <div class="frage"><span class="k">606</span><div>
     <h4>Geförderte Vorhaben, zu denen wir nichts finden</h4>
     <p>Zu diesen Vorhaben findet sich weder eine registrierte Studie
-       noch eine veröffentlichte Arbeit. 294 davon
+       noch eine veröffentlichte Arbeit. 291 davon
        gelten als beendet. Von außen ist nicht zu sagen, ob es wirklich
        nichts gibt oder ob nur niemand die Verbindung hergestellt
        hat.</p></div></div>
-  <div class="frage"><span class="k">849&nbsp;:&nbsp;25</span><div>
+  <div class="frage"><span class="k">849&nbsp;:&nbsp;42</span><div>
     <h4>Englische gegen deutsche Arbeiten</h4>
     <p>So verteilen sich die Veröffentlichungen der geförderten
        Vorhaben. Was mit deutschen Beitragsgeldern erforscht wird,
