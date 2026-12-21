@@ -1,7 +1,9 @@
 # Entwurf: Brief an Mirko Eichner, DNVF
 
-**Nicht versendet.** Mails an Dritte gehen immer erst als Entwurf, zur
-Freigabe durch Peter Stegmaier.
+**Versendet am 21.12.2026** durch Peter Stegmaier. Der Entwurf war
+am selben Tag abgelegt worden, Mails an Dritte gehen immer erst als
+Entwurf. Was hier steht, ist damit der versendete Stand. Eine
+Änderung an diesem Text erreicht den Empfänger nicht mehr.
 
 Anlass: Peter am 21.12.2026, „Kongressbeiträge muss erst mal
 DKVF-Kongressbeiträge heissen, bisher haben wir nur die aus 2026 oder.

@@ -52,13 +52,24 @@ PFLICHT_ZEILE = re.compile(r"^\*\*Pflicht:\*\*\s*(.+)$", re.M)
 
 
 def empfaenger_lesen() -> str:
+    """Die Adresse, oder eine leere Zeichenkette.
+
+    ⚠ Fehlt die Datei, bricht das Skript nicht ab. Der Entwurf wird
+    ohne Empfaenger abgelegt, damit der Text im Entwurfsfenster steht
+    und die Adresse dort von Hand hinein kann. Outlook sendet nichts
+    ohne Empfaenger, versehentlich hinausgehen kann der Entwurf also
+    nicht.
+    """
     if not ADRESSDATEI.is_file():
-        raise SystemExit(
-            f"ABBRUCH: {ADRESSDATEI.name} fehlt. Eine Zeile mit der "
-            f"Empfaengeradresse hineinschreiben.")
+        print(f"ACHTUNG: {ADRESSDATEI.name} fehlt. Der Entwurf wird "
+              f"ohne Empfaenger abgelegt. Die Adresse gehoert als eine "
+              f"Zeile in diese Datei, oder von Hand ins An-Feld.")
+        return ""
     wert = ADRESSDATEI.read_text(encoding="utf-8").strip()
     if "@" not in wert:
-        raise SystemExit(f"{ADRESSDATEI.name} enthaelt keine Adresse.")
+        print(f"ACHTUNG: {ADRESSDATEI.name} enthaelt keine Adresse. "
+              f"Der Entwurf wird ohne Empfaenger abgelegt.")
+        return ""
     return wert
 
 
@@ -188,7 +199,10 @@ def main() -> None:
     m.HTMLBody = text
     m.Save()
     m.Display()
-    print("Entwurf abgelegt, nicht gesendet.")
+    if empfaenger:
+        print("Entwurf abgelegt, nicht gesendet.")
+    else:
+        print("Entwurf abgelegt, OHNE EMPFAENGER und nicht gesendet.")
     print(f"An: {empfaenger}")
     print(f"Betreff: {betreff}")
 
