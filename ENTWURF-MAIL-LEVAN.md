@@ -1,7 +1,9 @@
 # Entwurf: Mail an Levan, zwei Dateien auf den MVF-Server
 
-**Nicht versendet.** Mails an Dritte gehen immer erst als Entwurf, zur
-Freigabe durch Peter Stegmaier.
+**Versendet am 21.12.2026** durch Peter Stegmaier. Was hier steht,
+ist damit der versendete Stand. Ändert sich eine Gruppe in
+Mailchimp, erreicht eine Änderung an diesem Text Levan nicht mehr,
+dann braucht es eine neue Mail.
 
 Anlass: Peter am 21.12.2026, „mach ein mail an levan fertig dazu, keine
 prosa".
