@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Innovationsfonds im Forschungs-Hub, Stand 21.12.2026</title>
+<title>Innovationsfonds im Forschungs-Hub, Stand 22.12.2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
 <style>
   :root { --blau: #0051A1; --gold: #BE9E53; }
@@ -101,7 +101,7 @@
 <body>
 <header><div class="mitte">
   <h1>Der Innovationsfonds</h1>
-  <p>861 geförderte Vorhaben des Gemeinsamen Bundesausschusses, verbunden mit dem Studienregister. Stand 21.12.2026.</p>
+  <p>861 geförderte Vorhaben des Gemeinsamen Bundesausschusses, verbunden mit dem Studienregister. Stand 22.12.2026.</p>
 </div></header>
 <nav><div class="mitte">
   <a href="index.html" target="_blank" rel="noopener">Der Bestand</a>
@@ -334,7 +334,7 @@
             return /[;"\n]/.test(w)
               ? '"' + w.replace(/"/g, '""') + '"' : w;
           }).join(';');
-        }).join('\r\n'), datei(t) + '-21.12.2026.csv',
+        }).join('\r\n'), datei(t) + '-22.12.2026.csv',
           'text/csv;charset=utf-8');
       });
       var b2 = document.createElement('button');
@@ -345,7 +345,7 @@
           + ' xmlns="http://www.w3.org/TR/REC-html40"><head>'
           + '<meta charset="utf-8"><title>' + t + '</title></head>'
           + '<body><h1>' + t + '</h1><p>Nationaler Forschungs-Hub, '
-          + 'Monitor Versorgungsforschung, Stand 21.12.2026.</p>'
+          + 'Monitor Versorgungsforschung, Stand 22.12.2026.</p>'
           + '<table border="1" cellspacing="0" cellpadding="4">'];
         d.forEach(function (z, i) {
           h.push('<tr>');
@@ -357,7 +357,7 @@
           h.push('</tr>');
         });
         h.push('</table></body></html>');
-        lade(h.join(''), datei(t) + '-21.12.2026.doc',
+        lade(h.join(''), datei(t) + '-22.12.2026.doc',
              'application/msword');
       });
       kasten.appendChild(b1);

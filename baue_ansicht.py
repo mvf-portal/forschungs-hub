@@ -58,12 +58,16 @@ MESSUNGEN = (HIER.parent / "dienstleister-gesundheit" / "messungen"
 GEHOLT = ("gba", "bmg", "drv")
 
 # Förderer, von denen wir nichts geholt haben, mit dem Grund.
+# Je Eintrag: Name, Stand in der Spalte, Grund. "nicht abholbar" steht
+# nur dort, wo uns die Quelle selbst abgewiesen hat, "nicht geholt" dort,
+# wo es an uns liegt.
 UNGEMESSEN = [
-    ("Deutsche Forschungsgemeinschaft",
-     "1,3 Millionen Arbeiten, mehr als wir an einem Tag abrufen dürfen"),
-    ("Bundesministerium für Forschung und Technologie",
+    ("Deutsche Forschungsgemeinschaft", "nicht abholbar",
+     "GEPRIS bietet keine Schnittstelle für strukturierte Daten und "
+     "unterstützt kein Auslesen, Auskunft der DFG vom 22.12.2026"),
+    ("Bundesministerium für Forschung und Technologie", "nicht geholt",
      "261.328 Arbeiten, noch nicht geholt"),
-    ("Krebshilfe, Stiftungen, EU, Industrie und weitere",
+    ("Krebshilfe, Stiftungen, EU, Industrie und weitere", "nicht geholt",
      "noch nicht gemessen"),
 ]
 
@@ -506,10 +510,10 @@ def startseite(c, laufzeilen: str) -> str:
             f"<td class='z'>{d(mit_kz)}</td>"
             f"<td class='k'>{kenner}<br><span style='font-size:.92em'>"
             f"{hinweis}</span></td></tr>")
-    for name, grund in UNGEMESSEN:
+    for name, stand, grund in UNGEMESSEN:
         fremdzeilen += (
             f"<tr><td>{html.escape(name)}</td>"
-            f"<td class='z'>nicht geholt</td><td class='z'>offen</td>"
+            f"<td class='z'>{html.escape(stand)}</td><td class='z'>offen</td>"
             f"<td class='k'>nein<br><span style='font-size:.92em'>"
             f"{html.escape(grund)}</span></td></tr>")
 

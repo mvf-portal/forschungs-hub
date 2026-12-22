@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nationaler Forschungs-Hub, Stand 21.12.2026</title>
+<title>Nationaler Forschungs-Hub, Stand 22.12.2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
 <style>
   :root { --blau: #0051A1; --gold: #BE9E53; }
@@ -101,7 +101,7 @@
 <body>
 <header><div class="mitte">
   <h1>Nationaler Forschungs-Hub</h1>
-  <p>Was in Deutschland zu gesundheitlichen Themen erforscht, registriert und veröffentlicht wird, in einem Bestand. Stand 21.12.2026.</p>
+  <p>Was in Deutschland zu gesundheitlichen Themen erforscht, registriert und veröffentlicht wird, in einem Bestand. Stand 22.12.2026.</p>
 </div></header>
 <nav><div class="mitte">
   <a href="index.html" class="hier" target="_blank" rel="noopener">Der Bestand</a>
@@ -195,7 +195,7 @@
     <tr><th>Geldgeber</th><th class="z">Arbeiten, die ihn nennen</th>
         <th class="z">davon mit Förderkennzeichen</th>
         <th>Vorhaben bekannt</th></tr>
-    <tr><td>Bundesministerium für Gesundheit</td><td class='z'>7.553</td><td class='z'>3.575</td><td class='k'>nein<br><span style='font-size:.92em'>keinem Vorhaben zuzuordnen, die Vorhaben fehlen uns</span></td></tr><tr><td>Gemeinsamer Bundesausschuss</td><td class='z'>2.683</td><td class='z'>1.365</td><td class='k'><strong>ja, alle 861 des Fonds</strong><br><span style='font-size:.92em'>darunter die 1.072 Arbeiten des Innovationsfonds, der eine seiner Förderlinien ist</span></td></tr><tr><td>Deutsche Rentenversicherung</td><td class='z'>558</td><td class='z'>150</td><td class='k'>nein<br><span style='font-size:.92em'>keinem Vorhaben zuzuordnen, die Vorhaben fehlen uns</span></td></tr><tr><td>Deutsche Forschungsgemeinschaft</td><td class='z'>nicht geholt</td><td class='z'>offen</td><td class='k'>nein<br><span style='font-size:.92em'>1,3 Millionen Arbeiten, mehr als wir an einem Tag abrufen dürfen</span></td></tr><tr><td>Bundesministerium für Forschung und Technologie</td><td class='z'>nicht geholt</td><td class='z'>offen</td><td class='k'>nein<br><span style='font-size:.92em'>261.328 Arbeiten, noch nicht geholt</span></td></tr><tr><td>Krebshilfe, Stiftungen, EU, Industrie und weitere</td><td class='z'>nicht geholt</td><td class='z'>offen</td><td class='k'>nein<br><span style='font-size:.92em'>noch nicht gemessen</span></td></tr>
+    <tr><td>Bundesministerium für Gesundheit</td><td class='z'>7.553</td><td class='z'>3.575</td><td class='k'>nein<br><span style='font-size:.92em'>keinem Vorhaben zuzuordnen, die Vorhaben fehlen uns</span></td></tr><tr><td>Gemeinsamer Bundesausschuss</td><td class='z'>2.683</td><td class='z'>1.365</td><td class='k'><strong>ja, alle 861 des Fonds</strong><br><span style='font-size:.92em'>darunter die 1.072 Arbeiten des Innovationsfonds, der eine seiner Förderlinien ist</span></td></tr><tr><td>Deutsche Rentenversicherung</td><td class='z'>558</td><td class='z'>150</td><td class='k'>nein<br><span style='font-size:.92em'>keinem Vorhaben zuzuordnen, die Vorhaben fehlen uns</span></td></tr><tr><td>Deutsche Forschungsgemeinschaft</td><td class='z'>nicht abholbar</td><td class='z'>offen</td><td class='k'>nein<br><span style='font-size:.92em'>GEPRIS bietet keine Schnittstelle für strukturierte Daten und unterstützt kein Auslesen, Auskunft der DFG vom 22.12.2026</span></td></tr><tr><td>Bundesministerium für Forschung und Technologie</td><td class='z'>nicht geholt</td><td class='z'>offen</td><td class='k'>nein<br><span style='font-size:.92em'>261.328 Arbeiten, noch nicht geholt</span></td></tr><tr><td>Krebshilfe, Stiftungen, EU, Industrie und weitere</td><td class='z'>nicht geholt</td><td class='z'>offen</td><td class='k'>nein<br><span style='font-size:.92em'>noch nicht gemessen</span></td></tr>
   </table>
   <p style="font-size:.9rem;color:#4a5560">Die zweite Spalte zählt alle
     Arbeiten, in deren Anmeldedaten dieser Geldgeber steht. Die dritte
@@ -404,7 +404,7 @@
             return /[;"\n]/.test(w)
               ? '"' + w.replace(/"/g, '""') + '"' : w;
           }).join(';');
-        }).join('\r\n'), datei(t) + '-21.12.2026.csv',
+        }).join('\r\n'), datei(t) + '-22.12.2026.csv',
           'text/csv;charset=utf-8');
       });
       var b2 = document.createElement('button');
@@ -415,7 +415,7 @@
           + ' xmlns="http://www.w3.org/TR/REC-html40"><head>'
           + '<meta charset="utf-8"><title>' + t + '</title></head>'
           + '<body><h1>' + t + '</h1><p>Nationaler Forschungs-Hub, '
-          + 'Monitor Versorgungsforschung, Stand 21.12.2026.</p>'
+          + 'Monitor Versorgungsforschung, Stand 22.12.2026.</p>'
           + '<table border="1" cellspacing="0" cellpadding="4">'];
         d.forEach(function (z, i) {
           h.push('<tr>');
@@ -427,7 +427,7 @@
           h.push('</tr>');
         });
         h.push('</table></body></html>');
-        lade(h.join(''), datei(t) + '-21.12.2026.doc',
+        lade(h.join(''), datei(t) + '-22.12.2026.doc',
              'application/msword');
       });
       kasten.appendChild(b1);
