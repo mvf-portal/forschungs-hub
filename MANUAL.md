@@ -58,7 +58,7 @@ sind betroffen. Vor diesem Lauf waren es null.
 | `gattung.py` | erschließt die Gattung einer Einrichtung aus dem Namen, räumt den Sortierschlüssel auf | Modul, allein aufgerufen misst es |
 | `spiele_mvf_ein.py` | nimmt die MVF-Beiträge auf und verbindet sie | ändert die Datenbank |
 | `pruefe_crossref.py` | prüft die Crossref-Zuordnungen nach, `--loeschen` entfernt die unplausiblen | ändert die Datenbank, schreibt `messungen\crossref-verworfen.csv` |
-| `mail_gepris.py` | legt einen Brief als Outlook-Entwurf ab, sendet nichts. `--brief gepris` (Standard) die Anfrage an die DFG wegen GEPRIS, `--brief dnvf` den Brief an Mirko Eichner vom DNVF wegen der DKVF-Abstracts, `--brief levan` die Arbeitsanweisung für die zwei Dateien auf dem MVF-Server. Fehlt die Adressdatei, wird der Entwurf ohne Empfänger abgelegt, Outlook sendet dann nichts. Ein Block zwischen drei Rückstrichen wird als `<pre>` gesetzt und von der Prüfung auf Semikolon und Gedankenstrich ausgenommen, weil Quelltext keine Satzzeichen trägt. Steht ein Entwurf mit demselben Betreff schon im Ordner Entwürfe, wird er neu geschrieben statt verdoppelt. Der Text steht in `ENTWURF-ANFRAGE-GEPRIS.md` zwischen den beiden Trennlinien, die Adresse in `empfaenger-gepris.txt` (nicht versioniert, fehlt sie, bricht das Skript ab). `--nur-text` zeigt den Brief, ohne Outlook anzufassen. Prüft vor dem Ablegen auf Semikolon, Gedankenstrich und die Zeichenketten der Zeile `**Pflicht:**` im Brief | Entwurf im Outlook-Ordner Entwürfe |
+| `mail_gepris.py` | legt einen Brief als Outlook-Entwurf ab, sendet nichts. `--brief gepris` (Standard) die Anfrage an die DFG wegen GEPRIS, `--brief dnvf` den Brief an Mirko Eichner vom DNVF wegen der DKVF-Abstracts, `--brief levan` die Arbeitsanweisung für die zwei Dateien auf dem MVF-Server, `--brief gba` die Antwort an Christian Igel vom G-BA mit der Bitte um den dauerhaft gültigen Link zur maschinenlesbaren Fassung der Beschlüsse nach Paragraf 35a SGB V. Fehlt die Adressdatei, wird der Entwurf ohne Empfänger abgelegt, Outlook sendet dann nichts. Ein Block zwischen drei Rückstrichen wird als `<pre>` gesetzt und von der Prüfung auf Semikolon und Gedankenstrich ausgenommen, weil Quelltext keine Satzzeichen trägt. Steht ein Entwurf mit demselben Betreff schon im Ordner Entwürfe, wird er neu geschrieben statt verdoppelt. Der Text steht in `ENTWURF-ANFRAGE-GEPRIS.md` zwischen den beiden Trennlinien, die Adresse in `empfaenger-gepris.txt` (nicht versioniert, fehlt sie, bricht das Skript ab). `--nur-text` zeigt den Brief, ohne Outlook anzufassen. Prüft vor dem Ablegen auf Semikolon, Gedankenstrich und die Zeichenketten der Zeile `**Pflicht:**` im Brief | Entwurf im Outlook-Ordner Entwürfe |
 | `baue_listen.py` | baut die durchsuchbaren Bestandslisten, auf die die Zahlen der Startseite zeigen | vier Seiten in `docs` |
 | `umlaute.py` | setzt in den Erzeugnissen echte Umlaute | ändert die Erzeugnisse |
 
@@ -556,3 +556,40 @@ py -I ..\mvf-werkzeuge\ki_spuren.py messungen\WAS-NUR-HIER-SICHTBAR-IST.md
 Jede Kante in der Datenbank trägt ihre Herkunft und ihr Abrufdatum in
 den Spalten `herkunft` und `stand`. Die Tabelle `lauf` hält fest, wann
 welches Skript gelaufen ist.
+
+## Maschinenlesbare Beschlüsse des G-BA, Stand 22.12.2026
+
+Der G-BA stellt die Beschlüsse zur frühen Nutzenbewertung zusätzlich
+maschinenlesbar bereit, als XML-Datei `G-BA_Beschluss_Info` mit XSD und
+technischer Anlage. Gemessen am 22.12.2026 auf `ais.g-ba.de`: Stand der
+Datei 15.12.2026, 26,20 MB, entgeltfrei, Aktualisierung am 1. und 15.
+jedes Monats. Sie ist eine Komplettlieferung aller zu implementierenden
+Beschlüsse, aufgehobene Beschlüsse fehlen. Die erste Datei erschien am
+15.06.2020, die bis 2011 zurückreichenden Beschlüsse werden nach und nach
+ergänzt.
+
+Zwei Bezugswege. Der direkte Download über ein Formular verlangt nur die
+Zustimmung zu den Nutzungsbestimmungen. Für den automatisierten Bezug gibt
+es einen dauerhaft gültigen Link, zu beantragen mit Name, Organisation,
+Organisations-Kategorie und E-Mail.
+
+**Die Kategorie ist das Hindernis.** Zur Wahl stehen nur pharmazeutische
+Industrie, Softwareanbieter, Behörde oder Körperschaft, wissenschaftliches
+Institut oder Academia und Privatperson, ein Freitextfeld gibt es nicht.
+Peter Stegmaier am 22.12.2026: „Fachmedium". Deshalb geht die Bitte als
+Antwortmail an Christian Igel hinaus, nicht über das Formular, siehe
+`ENTWURF-MAIL-GBA-AIS.md` und `mail_gepris.py --brief gba`.
+
+Die Nutzungsbestimmungen (PDF vom 30.03.2020) erheben kein Entgelt und
+verlangen eine nicht missbräuchliche, nicht wettbewerbsverzerrende und
+manipulationsfreie Weiterverwendung. Eine Namensnennung ist dort nicht
+gefordert, wir weisen den G-BA trotzdem als Quelle aus.
+
+## Warum die DFG-Zeile „nicht abholbar" trägt
+
+Die DFG hat am 22.12.2026 geantwortet: GEPRIS bietet keine technische
+Schnittstelle zum Bezug strukturierter Daten, ein Auslesen ist unerwünscht
+und wird nicht unterstützt, und jede Nutzung der Projektabstract-Texte
+bedarf der Zustimmung der jeweiligen Autor:innen. Die Spalte in
+`baue_ansicht.py` trägt den Stand seitdem je Förderer: „nicht abholbar"
+dort, wo die Quelle abweist, „nicht geholt" dort, wo es an uns liegt.

@@ -28,6 +28,7 @@ BRIEFE = {
     "gepris": ("ENTWURF-ANFRAGE-GEPRIS.md", "empfaenger-gepris.txt"),
     "dnvf": ("ENTWURF-ANFRAGE-DNVF.md", "empfaenger-dnvf.txt"),
     "levan": ("ENTWURF-MAIL-LEVAN.md", "empfaenger-levan.txt"),
+    "gba": ("ENTWURF-MAIL-GBA-AIS.md", "empfaenger-gba.txt"),
 }
 
 
