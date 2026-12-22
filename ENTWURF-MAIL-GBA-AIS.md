@@ -1,7 +1,9 @@
 # Entwurf: Antwort an den G-BA, dauerhafter Link zur maschinenlesbaren Fassung
 
-**Nicht versendet.** Mails an Dritte gehen immer erst als Entwurf, zur
-Freigabe durch Peter Stegmaier.
+**GESENDET am 22.12.2026 um 13:57:11 Ortszeit** (12:57:11 UTC) an
+christian.igel@g-ba.de, nachgemessen im Outlook-Ordner Gesendete
+Elemente, Koerper 1.914 Zeichen. Peter Stegmaier hat die Mail selbst
+hinausgeschickt: "mail ist raus".
 
 Hintergrund: Christian Igel (G-BA) hat am 22.12.2026 um 10:03 geantwortet.
 Ein Gespraech ueber das AMNOG-Radar kommt nicht zustande, der G-BA tritt
